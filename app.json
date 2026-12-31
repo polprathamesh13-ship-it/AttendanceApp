@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "ProofAttend",
+    "slug": "proofattend",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "proofattend",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0F172A"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.proofattend.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "ProofAttend needs camera access to capture photo proof of your attendance.",
+        "NSLocationWhenInUseUsageDescription": "ProofAttend uses your location to verify you are at the workplace during check-in.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "ProofAttend uses your location to verify workplace attendance via geofencing."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0F172A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.proofattend.app",
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow ProofAttend to access your camera for photo-based attendance verification."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow ProofAttend to use your location for geofenced attendance verification."
+        }
+      ],
+      "expo-sharing"
+    ]
+  }
+}
